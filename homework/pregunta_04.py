@@ -5,8 +5,18 @@ solo puede utilizar las funciones y librerias basicas de python. No puede
 utilizar pandas, numpy o scipy.
 """
 
+import csv
+from collections import defaultdict
+
+data_path = "files/input/data.csv"
+
+def load_data():
+    with open(data_path, newline='') as f:
+        reader = csv.reader(f, delimiter='\t')
+        return [row for row in reader]
 
 def pregunta_04():
+    
     """
     La columna 3 contiene una fecha en formato `YYYY-MM-DD`. Retorne la
     cantidad de registros por cada mes, tal como se muestra a continuación.
@@ -26,3 +36,15 @@ def pregunta_04():
      ('12', 3)]
 
     """
+    
+    data = load_data()
+    months = defaultdict(int)
+
+    for row in data:
+        fecha = row[2]
+        mes = fecha.split('-')[1]
+        months[mes] += 1
+
+    return sorted(months.items())
+
+pregunta_04()

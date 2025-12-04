@@ -5,8 +5,18 @@ solo puede utilizar las funciones y librerias basicas de python. No puede
 utilizar pandas, numpy o scipy.
 """
 
+import csv
+from collections import defaultdict
+
+data_path = "files/input/data.csv"
+
+def load_data():
+    with open(data_path, newline='') as f:
+        reader = csv.reader(f, delimiter='\t')
+        return [row for row in reader]
 
 def pregunta_08():
+    
     """
     Genere una lista de tuplas, donde el primer elemento de cada tupla
     contiene  el valor de la segunda columna; la segunda parte de la tupla
@@ -27,3 +37,21 @@ def pregunta_08():
      (9, ['A', 'B', 'C', 'E'])]
 
     """
+    
+    data = load_data()
+
+    grupos = defaultdict(set)
+
+    for row in data:
+        letra = row[0]
+        valor = int(row[1])
+        grupos[valor].add(letra)
+
+    resultado = []
+    for valor in sorted(grupos.keys()):
+        letras_ordenadas = sorted(grupos[valor])
+        resultado.append((valor, letras_ordenadas))
+
+    return resultado
+
+pregunta_08()

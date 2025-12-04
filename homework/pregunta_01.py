@@ -14,3 +14,15 @@ def pregunta_01():
     214
 
     """
+    suma = 0
+
+    with open("files/input/data.csv", "r", encoding="utf-8") as file:
+        for linea in file:
+            cols = linea.strip().split()
+            suma += int(cols[1])
+
+    return suma
+
+pregunta_01()
+
+

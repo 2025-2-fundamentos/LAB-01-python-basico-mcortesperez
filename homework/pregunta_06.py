@@ -5,8 +5,18 @@ solo puede utilizar las funciones y librerias basicas de python. No puede
 utilizar pandas, numpy o scipy.
 """
 
+import csv
+from collections import defaultdict
+
+data_path = "files/input/data.csv"
+
+def load_data():
+    with open(data_path, newline='') as f:
+        reader = csv.reader(f, delimiter='\t')
+        return [row for row in reader]
 
 def pregunta_06():
+    
     """
     La columna 5 codifica un diccionario donde cada cadena de tres letras
     corresponde a una clave y el valor despues del caracter `:` corresponde al
@@ -26,3 +36,23 @@ def pregunta_06():
      ('jjj', 5, 17)]
 
     """
+    
+    data = load_data()
+
+    valores = defaultdict(list)
+
+    for row in data:
+        pares = row[4].split(',')
+        for p in pares:
+            clave, valor = p.split(':')
+            valores[clave].append(int(valor))
+
+    resultado = []
+    for clave in sorted(valores.keys()):
+        minimo = min(valores[clave])
+        maximo = max(valores[clave])
+        resultado.append((clave, minimo, maximo))
+
+    return resultado
+
+pregunta_06()
